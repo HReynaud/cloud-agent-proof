@@ -3,6 +3,7 @@
   python3 textstats.py < file.txt
 """
 import re
+from collections import Counter
 import sys
 
 WORD = re.compile(r"[a-z0-9']+")
@@ -14,6 +15,12 @@ def words(text: str) -> list[str]:
 
 def word_count(text: str) -> int:
     return len(words(text))
+
+
+def top_words(text: str, n: int) -> list[str]:
+    """The n most common words, most common first, ties in alphabetical order."""
+    counts = Counter(words(text))
+    return sorted(counts, key=lambda w: (-counts[w], w))[:n]
 
 
 if __name__ == "__main__":
